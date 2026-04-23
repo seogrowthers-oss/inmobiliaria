@@ -4,21 +4,21 @@ import { MOCK_PROPERTIES, MOCK_DEVELOPMENTS, MOCK_AGENTS } from './mockData';
 
 export const seedDatabase = async () => {
   if (!db) {
-    console.error("Firebase not initialized. Cannot seed database.");
-    return { success: false, message: "Firebase not initialized" };
+    console.error('Firebase not initialized. Cannot seed database.');
+    return { success: false, message: 'Firebase not initialized' };
   }
 
   try {
-    console.log("Starting database seed...");
+    console.log('Starting database seed...');
 
     // Helper to seed a collection
-    const seedCollection = async (collectionName: string, data: any[]) => {
+    const seedCollection = async (collectionName: string, data: Record<string, unknown>[]) => {
       const colRef = collection(db, collectionName);
-      
-      // Optional: Clear existing data first? 
+
+      // Optional: Clear existing data first?
       // For safety, we'll just add.
-      
-      const promises = data.map(item => {
+
+      const promises = data.map((item) => {
         // Remove ID if it's meant to be auto-generated, or keep if manual
         // In our case, we'll keep the IDs for consistency or let Firebase generate
         const { id, ...itemData } = item;
@@ -33,11 +33,13 @@ export const seedDatabase = async () => {
     await seedCollection('developments', MOCK_DEVELOPMENTS);
     await seedCollection('agents', MOCK_AGENTS);
 
-
-    console.log("Database seeded successfully!");
-    return { success: true, message: "Base de datos poblada con éxito" };
+    console.log('Database seeded successfully!');
+    return { success: true, message: 'Base de datos poblada con éxito' };
   } catch (error) {
-    console.error("Error seeding database:", error);
-    return { success: false, message: "Error al poblar la base de datos: " + (error as Error).message };
+    console.error('Error seeding database:', error);
+    return {
+      success: false,
+      message: 'Error al poblar la base de datos: ' + (error as Error).message,
+    };
   }
 };

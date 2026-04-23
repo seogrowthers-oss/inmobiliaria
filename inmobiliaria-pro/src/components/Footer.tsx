@@ -13,24 +13,37 @@ export const Footer: React.FC = () => {
           <div className="space-y-6">
             <Link href="/" className="inline-block">
               <div className="text-3xl font-extrabold tracking-tighter flex items-center">
-                <span className="text-red-600 mr-1">///</span>
+                <span className="text-red-600 mr-1">{'///'}</span>
                 InmoFuture
               </div>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-              Líderes en el mercado inmobiliario premium, transformando la manera en que encuentras tu próximo hogar con tecnología y atención personalizada.
+              Líderes en el mercado inmobiliario premium, transformando la manera en que encuentras
+              tu próximo hogar con tecnología y atención personalizada.
             </p>
             <div className="flex space-x-4">
-              <Link href="#" className="bg-white/5 p-3 rounded-full hover:bg-red-600 transition-all duration-300">
+              <Link
+                href="#"
+                className="bg-white/5 p-3 rounded-full hover:bg-red-600 transition-all duration-300"
+              >
                 <Camera size={18} />
               </Link>
-              <Link href="#" className="bg-white/5 p-3 rounded-full hover:bg-red-600 transition-all duration-300">
+              <Link
+                href="#"
+                className="bg-white/5 p-3 rounded-full hover:bg-red-600 transition-all duration-300"
+              >
                 <Briefcase size={18} />
               </Link>
-              <Link href="#" className="bg-white/5 p-3 rounded-full hover:bg-red-600 transition-all duration-300">
+              <Link
+                href="#"
+                className="bg-white/5 p-3 rounded-full hover:bg-red-600 transition-all duration-300"
+              >
                 <Users size={18} />
               </Link>
-              <Link href="#" className="bg-white/5 p-3 rounded-full hover:bg-red-600 transition-all duration-300">
+              <Link
+                href="#"
+                className="bg-white/5 p-3 rounded-full hover:bg-red-600 transition-all duration-300"
+              >
                 <X size={18} />
               </Link>
             </div>
@@ -44,26 +57,50 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-4 text-sm">
               <li>
-                <Link href="/comprar" className="text-gray-400 hover:text-white flex items-center group">
-                  <ArrowRight size={14} className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0" />
+                <Link
+                  href="/comprar"
+                  className="text-gray-400 hover:text-white flex items-center group"
+                >
+                  <ArrowRight
+                    size={14}
+                    className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0"
+                  />
                   Comprar Propiedades
                 </Link>
               </li>
               <li>
-                <Link href="/alquilar" className="text-gray-400 hover:text-white flex items-center group">
-                  <ArrowRight size={14} className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0" />
+                <Link
+                  href="/alquilar"
+                  className="text-gray-400 hover:text-white flex items-center group"
+                >
+                  <ArrowRight
+                    size={14}
+                    className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0"
+                  />
                   Alquilar Propiedades
                 </Link>
               </li>
               <li>
-                <Link href="/emprendimientos" className="text-gray-400 hover:text-white flex items-center group">
-                  <ArrowRight size={14} className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0" />
+                <Link
+                  href="/emprendimientos"
+                  className="text-gray-400 hover:text-white flex items-center group"
+                >
+                  <ArrowRight
+                    size={14}
+                    className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0"
+                  />
                   Emprendimientos
                 </Link>
               </li>
               <li>
-                <Link href="/propiedades" className="text-gray-400 hover:text-white flex items-center group">
-                  <ArrowRight size={14} className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0" />
+                <Link
+                  href="/propiedades"
+                  className="text-gray-400 hover:text-white flex items-center group"
+                >
+                  <ArrowRight
+                    size={14}
+                    className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0"
+                  />
                   Buscador Avanzado
                 </Link>
               </li>
@@ -78,20 +115,35 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-4 text-sm">
               <li>
-                <Link href="/agentes" className="text-gray-400 hover:text-white flex items-center group">
-                  <ArrowRight size={14} className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0" />
+                <Link
+                  href="/agentes"
+                  className="text-gray-400 hover:text-white flex items-center group"
+                >
+                  <ArrowRight
+                    size={14}
+                    className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0"
+                  />
                   Nuestros Agentes
                 </Link>
               </li>
               <li>
-                <Link href="/contacto" className="text-gray-400 hover:text-white flex items-center group">
-                  <ArrowRight size={14} className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0" />
+                <Link
+                  href="/contacto"
+                  className="text-gray-400 hover:text-white flex items-center group"
+                >
+                  <ArrowRight
+                    size={14}
+                    className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0"
+                  />
                   Contacto
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-gray-400 hover:text-white flex items-center group">
-                  <ArrowRight size={14} className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0" />
+                  <ArrowRight
+                    size={14}
+                    className="mr-2 opacity-0 group-hover:opacity-100 transition-all -ml-4 group-hover:ml-0"
+                  />
                   Trabaja con Nosotros
                 </Link>
               </li>
@@ -109,7 +161,11 @@ export const Footer: React.FC = () => {
                 <div className="bg-white/5 p-2 rounded-lg mr-4 group-hover:bg-red-600/20 group-hover:text-red-500 transition-colors">
                   <MapPin size={18} />
                 </div>
-                <span className="text-gray-400">Av. Libertador 1234, Puerto Madero<br />CABA, Argentina</span>
+                <span className="text-gray-400">
+                  Av. Libertador 1234, Puerto Madero
+                  <br />
+                  CABA, Argentina
+                </span>
               </li>
               <li className="flex items-center group">
                 <div className="bg-white/5 p-2 rounded-lg mr-4 group-hover:bg-red-600/20 group-hover:text-red-500 transition-colors">
@@ -133,9 +189,15 @@ export const Footer: React.FC = () => {
             © 2026 INMOFUTURE REAL ESTATE. TODOS LOS DERECHOS RESERVADOS.
           </p>
           <div className="flex space-x-8 text-[11px] font-bold tracking-widest uppercase text-gray-500">
-            <Link href="#" className="hover:text-white transition-colors">Términos</Link>
-            <Link href="#" className="hover:text-white transition-colors">Privacidad</Link>
-            <Link href="#" className="hover:text-white transition-colors">Cookies</Link>
+            <Link href="#" className="hover:text-white transition-colors">
+              Términos
+            </Link>
+            <Link href="#" className="hover:text-white transition-colors">
+              Privacidad
+            </Link>
+            <Link href="#" className="hover:text-white transition-colors">
+              Cookies
+            </Link>
           </div>
         </div>
       </div>

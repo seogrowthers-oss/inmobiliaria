@@ -3,8 +3,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { DevelopmentCard } from './DevelopmentCard';
 import { getDevelopments } from '../services/dataService';
-import { Development, Property } from '../types';
-import { Search, MapPin, Filter, X, ChevronDown, ChevronUp, Map as MapIcon, List as ListIcon, HardHat } from 'lucide-react';
+import { Development, LeafletMap } from '../types';
+import {
+  Search,
+  MapPin,
+  Filter,
+  X,
+  ChevronDown,
+  ChevronUp,
+  Map as MapIcon,
+  List as ListIcon,
+  HardHat,
+} from 'lucide-react';
 
 interface DevelopmentsPageProps {
   onDevelopmentClick: (development: Development) => void;
@@ -29,7 +39,7 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
   }, []);
 
   const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
-  const mapRef = useRef<L.Map | null>(null);
+  const mapRef = useRef<LeafletMap | null>(null);
   const mapContainerRef = useRef<HTMLDivElement>(null);
 
   // Filter states
@@ -43,20 +53,19 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
 
     if (location.trim()) {
       const loc = location.toLowerCase();
-      result = result.filter(d => 
-        d.location.toLowerCase().includes(loc) || 
-        d.title.toLowerCase().includes(loc)
+      result = result.filter(
+        (d) => d.location.toLowerCase().includes(loc) || d.title.toLowerCase().includes(loc)
       );
     }
 
     if (status) {
-      result = result.filter(d => d.status === status);
+      result = result.filter((d) => d.status === status);
     }
 
     if (maxPrice) {
       const price = parseInt(maxPrice);
       if (!isNaN(price)) {
-        result = result.filter(d => d.priceFrom <= price);
+        result = result.filter((d) => d.priceFrom <= price);
       }
     }
 
@@ -73,7 +82,7 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
   // Initialize Map
   useEffect(() => {
     if (viewMode === 'map' && mapContainerRef.current) {
-      const L_global = (window as any).L;
+      const L_global = (window as { L?: any }).L; // eslint-disable-line @typescript-eslint/no-explicit-any
       if (!L_global) return;
 
       if (mapRef.current) {
@@ -81,15 +90,16 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
       }
 
       const map = L.map(mapContainerRef.current).setView([-34.6037, -58.3816], 11);
-      
+
       L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
         subdomains: 'abcd',
-        maxZoom: 20
+        maxZoom: 20,
       }).addTo(map);
 
       const markers = L.featureGroup();
-      
+
       developments.forEach((dev) => {
         const popupContent = `
           <div class="cursor-pointer" onclick="window.dispatchEvent(new CustomEvent('dev-click', { detail: '${dev.id}' }))">
@@ -106,12 +116,14 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
           </div>
         `;
 
-        const marker = L.marker([dev.coordinates.lat, dev.coordinates.lng])
-          .bindPopup(popupContent, {
+        const marker = L.marker([dev.coordinates.lat, dev.coordinates.lng]).bindPopup(
+          popupContent,
+          {
             maxWidth: 240,
-            className: 'custom-popup'
-          });
-        
+            className: 'custom-popup',
+          }
+        );
+
         marker.addTo(markers);
       });
 
@@ -125,10 +137,10 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
 
     const handlePopupClick = (e: CustomEvent) => {
       const devId = e.detail;
-      const dev = developments.find(d => d.id === devId);
+      const dev = developments.find((d) => d.id === devId);
       if (dev) onDevelopmentClick(dev);
     };
-    
+
     window.addEventListener('dev-click', handlePopupClick as EventListener);
 
     return () => {
@@ -148,14 +160,15 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
       <div className="bg-gray-900 text-white py-8 md:py-12 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-purple-900 to-blue-900 opacity-90"></div>
         <div className="absolute inset-0 bg-pattern-cubes opacity-10"></div>
-        
+
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex items-center gap-3 mb-2">
-             <HardHat className="w-8 h-8 text-yellow-400" />
-             <h1 className="text-2xl md:text-4xl font-bold">Emprendimientos</h1>
+            <HardHat className="w-8 h-8 text-yellow-400" />
+            <h1 className="text-2xl md:text-4xl font-bold">Emprendimientos</h1>
           </div>
           <p className="text-gray-300 text-sm md:text-lg max-w-2xl">
-            Descubrí los mejores proyectos en pozo, construcción y a estrenar. Inversiones con futuro.
+            Descubrí los mejores proyectos en pozo, construcción y a estrenar. Inversiones con
+            futuro.
           </p>
         </div>
       </div>
@@ -164,15 +177,19 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
       <div className="container mx-auto px-4 -mt-6 md:-mt-8 mb-8 z-20 relative">
         <div className="bg-white rounded-xl shadow-lg p-4 md:p-6 border border-gray-100">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-            
             <div className="w-full">
-              <label htmlFor="dev-location-filter" className="block text-xs font-bold text-gray-500 uppercase mb-1">Ubicación</label>
+              <label
+                htmlFor="dev-location-filter"
+                className="block text-xs font-bold text-gray-500 uppercase mb-1"
+              >
+                Ubicación
+              </label>
               <div className="relative">
                 <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <input 
+                <input
                   id="dev-location-filter"
-                  type="text" 
-                  placeholder="Barrio o Ciudad" 
+                  type="text"
+                  placeholder="Barrio o Ciudad"
                   className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
@@ -181,8 +198,13 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
             </div>
 
             <div className="w-full">
-              <label htmlFor="dev-status-filter" className="block text-xs font-bold text-gray-500 uppercase mb-1">Estado de Obra</label>
-              <select 
+              <label
+                htmlFor="dev-status-filter"
+                className="block text-xs font-bold text-gray-500 uppercase mb-1"
+              >
+                Estado de Obra
+              </label>
+              <select
                 id="dev-status-filter"
                 title="Seleccionar estado de la obra"
                 className="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm text-gray-700"
@@ -197,11 +219,16 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
             </div>
 
             <div className="w-full">
-              <label htmlFor="dev-price-filter" className="block text-xs font-bold text-gray-500 uppercase mb-1">Precio Desde (USD)</label>
-              <input 
+              <label
+                htmlFor="dev-price-filter"
+                className="block text-xs font-bold text-gray-500 uppercase mb-1"
+              >
+                Precio Desde (USD)
+              </label>
+              <input
                 id="dev-price-filter"
-                type="number" 
-                placeholder="Ej: 100000" 
+                type="number"
+                placeholder="Ej: 100000"
                 className="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm"
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
@@ -209,16 +236,16 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
             </div>
 
             <div className="flex gap-2">
-              <button 
+              <button
                 onClick={handleFilter}
                 className="flex-1 bg-blue-900 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded-lg transition-colors flex items-center justify-center text-sm shadow-md"
               >
                 <Filter className="w-4 h-4 mr-2" />
                 Filtrar
               </button>
-              
+
               {hasActiveFilters && (
-                <button 
+                <button
                   onClick={clearFilters}
                   className="px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-lg transition-colors"
                   title="Limpiar filtros"
@@ -236,18 +263,19 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
         {/* Toggle View & Count */}
         <div className="mb-6 flex flex-col sm:flex-row justify-between items-center gap-4">
           <h2 className="text-xl font-bold text-gray-800">
-            {developments.length} {developments.length === 1 ? 'Proyecto encontrado' : 'Proyectos encontrados'}
+            {developments.length}{' '}
+            {developments.length === 1 ? 'Proyecto encontrado' : 'Proyectos encontrados'}
           </h2>
-          
+
           <div className="flex bg-white p-1 rounded-lg border border-gray-200 shadow-sm">
-            <button 
+            <button
               onClick={() => setViewMode('list')}
               className={`flex items-center px-4 py-2 rounded-md text-sm font-medium transition-all ${viewMode === 'list' ? 'bg-blue-900 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-50'}`}
             >
               <ListIcon className="w-4 h-4 mr-2" />
               Lista
             </button>
-            <button 
+            <button
               onClick={() => setViewMode('map')}
               className={`flex items-center px-4 py-2 rounded-md text-sm font-medium transition-all ${viewMode === 'map' ? 'bg-blue-900 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-50'}`}
             >
@@ -262,12 +290,8 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
           {viewMode === 'list' ? (
             developments.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-16">
-                {developments.map(dev => (
-                  <DevelopmentCard 
-                    key={dev.id} 
-                    development={dev} 
-                    onClick={onDevelopmentClick} 
-                  />
+                {developments.map((dev) => (
+                  <DevelopmentCard key={dev.id} development={dev} onClick={onDevelopmentClick} />
                 ))}
               </div>
             ) : (
@@ -275,22 +299,27 @@ export const DevelopmentsPage: React.FC<DevelopmentsPageProps> = ({ onDevelopmen
                 <Search className="w-16 h-16 text-gray-300 mx-auto mb-4" />
                 <h3 className="text-xl font-bold text-gray-900 mb-2">Sin resultados</h3>
                 <p className="text-gray-500">No encontramos proyectos con esos filtros.</p>
-                <button onClick={clearFilters} className="mt-4 text-blue-900 font-bold hover:underline">
+                <button
+                  onClick={clearFilters}
+                  className="mt-4 text-blue-900 font-bold hover:underline"
+                >
                   Limpiar filtros
                 </button>
               </div>
             )
           ) : (
             <div className="w-full h-[600px] rounded-xl overflow-hidden shadow-lg border border-gray-200 relative">
-               <div ref={mapContainerRef} className="w-full h-full z-10" />
-               {developments.length === 0 && (
-                 <div className="absolute inset-0 z-20 bg-white/80 flex items-center justify-center">
-                    <div className="text-center">
-                      <Search className="w-12 h-12 text-gray-400 mx-auto mb-2" />
-                      <p className="text-gray-600 font-medium">No hay proyectos para mostrar en el mapa</p>
-                    </div>
-                 </div>
-               )}
+              <div ref={mapContainerRef} className="w-full h-full z-10" />
+              {developments.length === 0 && (
+                <div className="absolute inset-0 z-20 bg-white/80 flex items-center justify-center">
+                  <div className="text-center">
+                    <Search className="w-12 h-12 text-gray-400 mx-auto mb-2" />
+                    <p className="text-gray-600 font-medium">
+                      No hay proyectos para mostrar en el mapa
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

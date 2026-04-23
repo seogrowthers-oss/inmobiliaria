@@ -80,7 +80,6 @@ export interface Office {
   location: string;
 }
 
-
 export interface FilterState {
   operation: 'Sale' | 'Rent';
   type: string;
@@ -94,20 +93,22 @@ export interface ChatMessage {
   text: string;
 }
 
-// Leaflet minimal types to avoid 'any'
-export namespace L {
-  export interface Map {
-    remove: () => void;
-    setView: (center: [number, number], zoom: number) => Map;
-    fitBounds: (bounds: any, options?: any) => Map;
-    addTo: (map: Map) => Map;
-  }
-  export interface Marker {
-    addTo: (group: any) => Marker;
-    bindPopup: (content: string | HTMLElement, options?: any) => Marker;
-  }
-  export interface FeatureGroup {
-    addTo: (map: Map) => FeatureGroup;
-    getBounds: () => any;
-  }
-}
+// Leaflet minimal types to replace 'any'
+export interface LeafletMap {
+  remove: () => void;
+  setView: (center: [number, number], zoom: number) => LeafletMap;
+  addLayer: (layer: unknown) => LeafletMap;
+  removeLayer: (layer: unknown) => LeafletMap;
+}
+
+export interface LeafletMarker {
+  addTo: (map: LeafletMap | unknown) => LeafletMarker;
+  bindPopup: (content: string) => LeafletMarker;
+  remove: () => void;
+}
+
+export interface LeafletFeatureGroup {
+  clearLayers: () => void;
+  addLayer: (layer: unknown) => void;
+  addTo: (map: LeafletMap | unknown) => void;
+}

@@ -1,8 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PropertyCard } from './PropertyCard';
 import { getProperties } from '../services/dataService';
-import { Property } from '../types';
-import { Search, MapPin, Filter, X, ChevronDown, ChevronUp, Bed, Bath, Move, Map as MapIcon, List as ListIcon } from 'lucide-react';
+import { Property, LeafletMap } from '../types';
+import {
+  Search,
+  MapPin,
+  Filter,
+  X,
+  ChevronDown,
+  ChevronUp,
+  Bed,
+  Bath,
+  Move,
+  Map as MapIcon,
+  List as ListIcon,
+} from 'lucide-react';
 
 interface RentPageProps {
   onPropertyClick: (property: Property) => void;
@@ -17,7 +29,7 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
     const fetchProps = async () => {
       try {
         const data = await getProperties();
-        const rentProps = data.filter(p => p.operation === 'Rent');
+        const rentProps = data.filter((p) => p.operation === 'Rent');
         setAllProperties(rentProps);
         setProperties(rentProps);
       } finally {
@@ -28,14 +40,14 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
   }, []);
 
   const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
-  const mapRef = useRef<L.Map | null>(null);
+  const mapRef = useRef<LeafletMap | null>(null);
   const mapContainerRef = useRef<HTMLDivElement>(null);
 
   // Filter states
   const [location, setLocation] = useState('');
   const [type, setType] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
-  
+
   // Advanced filters
   const [beds, setBeds] = useState('');
   const [baths, setBaths] = useState('');
@@ -48,20 +60,19 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
     // Basic Filters
     if (location.trim()) {
       const loc = location.toLowerCase();
-      result = result.filter(p => 
-        p.location.toLowerCase().includes(loc) || 
-        p.title.toLowerCase().includes(loc)
+      result = result.filter(
+        (p) => p.location.toLowerCase().includes(loc) || p.title.toLowerCase().includes(loc)
       );
     }
 
     if (type) {
-      result = result.filter(p => p.type === type);
+      result = result.filter((p) => p.type === type);
     }
 
     if (maxPrice) {
       const price = parseInt(maxPrice);
       if (!isNaN(price)) {
-        result = result.filter(p => p.price <= price);
+        result = result.filter((p) => p.price <= price);
       }
     }
 
@@ -69,21 +80,21 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
     if (beds) {
       const minBeds = parseInt(beds);
       if (!isNaN(minBeds)) {
-        result = result.filter(p => p.beds >= minBeds);
+        result = result.filter((p) => p.beds >= minBeds);
       }
     }
 
     if (baths) {
       const minBaths = parseInt(baths);
       if (!isNaN(minBaths)) {
-        result = result.filter(p => p.baths >= minBaths);
+        result = result.filter((p) => p.baths >= minBaths);
       }
     }
 
     if (minSqft) {
       const sqft = parseInt(minSqft);
       if (!isNaN(sqft)) {
-        result = result.filter(p => p.sqft >= sqft);
+        result = result.filter((p) => p.sqft >= sqft);
       }
     }
 
@@ -103,7 +114,7 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
   // Initialize Map
   useEffect(() => {
     if (viewMode === 'map' && mapContainerRef.current) {
-      const L_global = (window as any).L;
+      const L_global = (window as { L?: any }).L; // eslint-disable-line @typescript-eslint/no-explicit-any
       if (!L_global) return;
 
       // Clean up existing map
@@ -113,16 +124,17 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
 
       // Default to Neuquén center
       const map = L.map(mapContainerRef.current).setView([-38.9516, -68.0603], 13);
-      
+
       L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
         subdomains: 'abcd',
-        maxZoom: 20
+        maxZoom: 20,
       }).addTo(map);
 
       // Add markers
       const markers = L.featureGroup();
-      
+
       properties.forEach((property) => {
         const popupContent = `
           <div class="cursor-pointer" onclick="window.dispatchEvent(new CustomEvent('property-click', { detail: '${property.id}' }))">
@@ -143,12 +155,14 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
           </div>
         `;
 
-        const marker = L.marker([property.coordinates.lat, property.coordinates.lng])
-          .bindPopup(popupContent, {
+        const marker = L.marker([property.coordinates.lat, property.coordinates.lng]).bindPopup(
+          popupContent,
+          {
             maxWidth: 280,
-            className: 'custom-popup'
-          });
-        
+            className: 'custom-popup',
+          }
+        );
+
         marker.addTo(markers);
       });
 
@@ -156,8 +170,8 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
         markers.addTo(map);
         map.fitBounds(markers.getBounds(), { padding: [50, 50] });
       } else {
-         // Fallback view if no properties
-         map.setView([-34.6037, -58.3816], 12);
+        // Fallback view if no properties
+        map.setView([-34.6037, -58.3816], 12);
       }
 
       mapRef.current = map;
@@ -165,10 +179,10 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
 
     const handlePopupClick = (e: CustomEvent) => {
       const propId = e.detail;
-      const prop = properties.find(p => p.id === propId);
+      const prop = properties.find((p) => p.id === propId);
       if (prop) onPropertyClick(prop);
     };
-    
+
     window.addEventListener('property-click', handlePopupClick as EventListener);
 
     return () => {
@@ -198,15 +212,19 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
       <div className="container mx-auto px-4 -mt-6 md:-mt-8 mb-8 z-20 relative">
         <div className="bg-white rounded-xl shadow-lg p-4 md:p-6 border border-gray-100">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end mb-4">
-            
             <div className="w-full">
-              <label htmlFor="rent-location-filter" className="block text-xs font-bold text-gray-500 uppercase mb-1">Ubicación</label>
+              <label
+                htmlFor="rent-location-filter"
+                className="block text-xs font-bold text-gray-500 uppercase mb-1"
+              >
+                Ubicación
+              </label>
               <div className="relative">
                 <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <input 
+                <input
                   id="rent-location-filter"
-                  type="text" 
-                  placeholder="Barrio o Ciudad" 
+                  type="text"
+                  placeholder="Barrio o Ciudad"
                   className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
@@ -215,8 +233,13 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
             </div>
 
             <div className="w-full">
-              <label htmlFor="rent-type-filter" className="block text-xs font-bold text-gray-500 uppercase mb-1">Tipo</label>
-              <select 
+              <label
+                htmlFor="rent-type-filter"
+                className="block text-xs font-bold text-gray-500 uppercase mb-1"
+              >
+                Tipo
+              </label>
+              <select
                 id="rent-type-filter"
                 title="Seleccionar tipo de propiedad"
                 className="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm text-gray-700"
@@ -232,11 +255,16 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
             </div>
 
             <div className="w-full">
-              <label htmlFor="rent-price-filter" className="block text-xs font-bold text-gray-500 uppercase mb-1">Precio Máx (USD)</label>
-              <input 
+              <label
+                htmlFor="rent-price-filter"
+                className="block text-xs font-bold text-gray-500 uppercase mb-1"
+              >
+                Precio Máx (USD)
+              </label>
+              <input
                 id="rent-price-filter"
-                type="number" 
-                placeholder="Ej: 800" 
+                type="number"
+                placeholder="Ej: 800"
                 className="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm"
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
@@ -244,24 +272,28 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
             </div>
 
             <div className="flex gap-2">
-              <button 
+              <button
                 onClick={handleFilter}
                 className="flex-1 bg-blue-900 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded-lg transition-colors flex items-center justify-center text-sm shadow-md"
               >
                 <Filter className="w-4 h-4 mr-2" />
                 Filtrar
               </button>
-              
-              <button 
+
+              <button
                 onClick={() => setShowAdvanced(!showAdvanced)}
                 className={`px-3 py-2 rounded-lg border transition-colors flex items-center justify-center ${showAdvanced ? 'bg-blue-50 border-blue-200 text-blue-900' : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'}`}
                 title="Filtros avanzados"
               >
-                {showAdvanced ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+                {showAdvanced ? (
+                  <ChevronUp className="w-5 h-5" />
+                ) : (
+                  <ChevronDown className="w-5 h-5" />
+                )}
               </button>
 
               {hasActiveFilters && (
-                <button 
+                <button
                   onClick={clearFilters}
                   className="px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-lg transition-colors"
                   title="Limpiar filtros"
@@ -276,10 +308,13 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
           {showAdvanced && (
             <div className="pt-4 mt-4 border-t border-gray-100 grid grid-cols-1 md:grid-cols-3 gap-4 animate-fade-in">
               <div className="w-full">
-                <label htmlFor="rent-beds-filter" className="block text-xs font-bold text-gray-500 uppercase mb-1 flex items-center">
+                <label
+                  htmlFor="rent-beds-filter"
+                  className="block text-xs font-bold text-gray-500 uppercase mb-1 flex items-center"
+                >
                   <Bed className="w-3 h-3 mr-1" /> Habitaciones (Mín)
                 </label>
-                <select 
+                <select
                   id="rent-beds-filter"
                   title="Cantidad mínima de habitaciones"
                   className="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm text-gray-700"
@@ -295,10 +330,13 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
               </div>
 
               <div className="w-full">
-                <label htmlFor="rent-baths-filter" className="block text-xs font-bold text-gray-500 uppercase mb-1 flex items-center">
+                <label
+                  htmlFor="rent-baths-filter"
+                  className="block text-xs font-bold text-gray-500 uppercase mb-1 flex items-center"
+                >
                   <Bath className="w-3 h-3 mr-1" /> Baños (Mín)
                 </label>
-                <select 
+                <select
                   id="rent-baths-filter"
                   title="Cantidad mínima de baños"
                   className="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm text-gray-700"
@@ -313,13 +351,16 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
               </div>
 
               <div className="w-full">
-                <label htmlFor="rent-sqft-filter" className="block text-xs font-bold text-gray-500 uppercase mb-1 flex items-center">
+                <label
+                  htmlFor="rent-sqft-filter"
+                  className="block text-xs font-bold text-gray-500 uppercase mb-1 flex items-center"
+                >
                   <Move className="w-3 h-3 mr-1" /> Metros Cuadrados (Mín)
                 </label>
-                <input 
+                <input
                   id="rent-sqft-filter"
-                  type="number" 
-                  placeholder="Ej: 40" 
+                  type="number"
+                  placeholder="Ej: 40"
                   className="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm"
                   value={minSqft}
                   onChange={(e) => setMinSqft(e.target.value)}
@@ -335,18 +376,19 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
         {/* Toggle View & Count */}
         <div className="mb-6 flex flex-col sm:flex-row justify-between items-center gap-4">
           <h2 className="text-xl font-bold text-gray-800">
-            {properties.length} {properties.length === 1 ? 'Propiedad en alquiler' : 'Propiedades en alquiler'}
+            {properties.length}{' '}
+            {properties.length === 1 ? 'Propiedad en alquiler' : 'Propiedades en alquiler'}
           </h2>
-          
+
           <div className="flex bg-white p-1 rounded-lg border border-gray-200 shadow-sm">
-            <button 
+            <button
               onClick={() => setViewMode('list')}
               className={`flex items-center px-4 py-2 rounded-md text-sm font-medium transition-all ${viewMode === 'list' ? 'bg-blue-900 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-50'}`}
             >
               <ListIcon className="w-4 h-4 mr-2" />
               Lista
             </button>
-            <button 
+            <button
               onClick={() => setViewMode('map')}
               className={`flex items-center px-4 py-2 rounded-md text-sm font-medium transition-all ${viewMode === 'map' ? 'bg-blue-900 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-50'}`}
             >
@@ -361,12 +403,8 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
           {viewMode === 'list' ? (
             properties.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-16">
-                {properties.map(property => (
-                  <PropertyCard 
-                    key={property.id} 
-                    property={property} 
-                    onClick={onPropertyClick} 
-                  />
+                {properties.map((property) => (
+                  <PropertyCard key={property.id} property={property} onClick={onPropertyClick} />
                 ))}
               </div>
             ) : (
@@ -374,22 +412,27 @@ export const RentPage: React.FC<RentPageProps> = ({ onPropertyClick }) => {
                 <Search className="w-16 h-16 text-gray-300 mx-auto mb-4" />
                 <h3 className="text-xl font-bold text-gray-900 mb-2">Sin resultados</h3>
                 <p className="text-gray-500">No encontramos alquileres con esos filtros.</p>
-                <button onClick={clearFilters} className="mt-4 text-blue-900 font-bold hover:underline">
+                <button
+                  onClick={clearFilters}
+                  className="mt-4 text-blue-900 font-bold hover:underline"
+                >
                   Limpiar filtros
                 </button>
               </div>
             )
           ) : (
             <div className="w-full h-[600px] rounded-xl overflow-hidden shadow-lg border border-gray-200 relative">
-               <div ref={mapContainerRef} className="w-full h-full z-10" />
-               {properties.length === 0 && (
-                 <div className="absolute inset-0 z-20 bg-white/80 flex items-center justify-center">
-                    <div className="text-center">
-                      <Search className="w-12 h-12 text-gray-400 mx-auto mb-2" />
-                      <p className="text-gray-600 font-medium">No hay propiedades para mostrar en el mapa</p>
-                    </div>
-                 </div>
-               )}
+              <div ref={mapContainerRef} className="w-full h-full z-10" />
+              {properties.length === 0 && (
+                <div className="absolute inset-0 z-20 bg-white/80 flex items-center justify-center">
+                  <div className="text-center">
+                    <Search className="w-12 h-12 text-gray-400 mx-auto mb-2" />
+                    <p className="text-gray-600 font-medium">
+                      No hay propiedades para mostrar en el mapa
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

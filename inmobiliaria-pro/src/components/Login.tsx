@@ -35,14 +35,17 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
     <div className="min-h-[calc(100vh-80px)] flex flex-col md:flex-row animate-fade-in">
       {/* Left Side - Image / Branding */}
       <div className="hidden md:flex md:w-1/2 lg:w-3/5 bg-gray-900 relative overflow-hidden">
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-branding-login"
-        ></div>
+        <div className="absolute inset-0 bg-cover bg-center bg-branding-login"></div>
         <div className="absolute inset-0 bg-blue-900/60 mix-blend-multiply"></div>
         <div className="relative z-10 p-16 flex flex-col justify-between text-white h-full">
           <div>
-            <Link href="/" className="text-4xl font-extrabold tracking-tighter flex items-center mb-6 group cursor-pointer">
-              <span className="text-red-500 mr-2 group-hover:rotate-12 transition-transform">///</span>
+            <Link
+              href="/"
+              className="text-4xl font-extrabold tracking-tighter flex items-center mb-6 group cursor-pointer"
+            >
+              <span className="text-red-500 mr-2 group-hover:rotate-12 transition-transform">
+                {'///'}
+              </span>
               InmoFuture
             </Link>
             <h2 className="text-3xl font-bold leading-tight max-w-lg">
@@ -105,7 +108,7 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
                   <Lock className="h-5 w-5 text-gray-400" />
                 </div>
                 <input
-                  type={showPassword ? "text" : "password"}
+                  type={showPassword ? 'text' : 'password'}
                   required
                   className="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-blue-900 focus:border-blue-900 transition-colors"
                   placeholder="••••••••"
@@ -159,13 +162,13 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
             <div className="mt-6 grid grid-cols-2 gap-3">
               <button className="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                 <svg className="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z"/>
+                  <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z" />
                 </svg>
                 Google
               </button>
               <button className="flex items-center justify-center px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
                 <svg className="h-5 w-5 mr-2 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.791-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.791-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                 </svg>
                 Facebook
               </button>
@@ -174,11 +177,15 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
 
           <div className="mt-8 text-center text-sm text-gray-600">
             ¿No tenés una cuenta?{' '}
-            <Link href="/register" className="font-bold text-blue-900 hover:text-blue-700">Registrate gratis</Link>
+            <Link href="/register" className="font-bold text-blue-900 hover:text-blue-700">
+              Registrate gratis
+            </Link>
           </div>
 
           <div className="mt-12 pt-8 border-t border-gray-100">
-            <p className="text-xs text-center text-gray-400 mb-4 uppercase font-bold tracking-widest">Configuración de Desarrollador</p>
+            <p className="text-xs text-center text-gray-400 mb-4 uppercase font-bold tracking-widest">
+              Configuración de Desarrollador
+            </p>
             <button
               onClick={handleSeedData}
               disabled={isLoading}
@@ -188,7 +195,9 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
               Poblar Base de Datos con Mock Data
             </button>
             {seedResult && (
-              <p className={`text-center mt-2 text-xs font-medium ${seedResult.success ? 'text-green-600' : 'text-red-500'}`}>
+              <p
+                className={`text-center mt-2 text-xs font-medium ${seedResult.success ? 'text-green-600' : 'text-red-500'}`}
+              >
                 {seedResult.message}
               </p>
             )}

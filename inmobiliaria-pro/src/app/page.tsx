@@ -23,15 +23,17 @@ const FEATURED_PROPERTIES: Property[] = [
     beds: 4,
     baths: 3,
     sqft: 280,
-    imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800',
+    imageUrl:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800',
     images: [],
     description: 'Hermosa propiedad...',
     features: ['Piscina', 'Seguridad 24hs'],
     agent: {
       name: 'Valentina Della',
-      photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200',
-      phone: '+54 11 1234-5678'
-    }
+      photo:
+        'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200',
+      phone: '+54 11 1234-5678',
+    },
   },
   {
     id: '2',
@@ -45,15 +47,17 @@ const FEATURED_PROPERTIES: Property[] = [
     beds: 2,
     baths: 1,
     sqft: 65,
-    imageUrl: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800',
+    imageUrl:
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800',
     images: [],
     description: 'Excelente monoambiente...',
     features: ['Gimnasio', 'Luz Natural'],
     agent: {
       name: 'Daniel Della',
-      photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200',
-      phone: '+54 11 8765-4321'
-    }
+      photo:
+        'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200',
+      phone: '+54 11 8765-4321',
+    },
   },
   {
     id: '3',
@@ -67,22 +71,24 @@ const FEATURED_PROPERTIES: Property[] = [
     beds: 0,
     baths: 1,
     sqft: 45,
-    imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800',
+    imageUrl:
+      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800',
     images: [],
     description: 'Ubicación estratégica...',
     features: ['Internet Fibra', 'Seguridad'],
     agent: {
       name: 'Valentina Della',
-      photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200',
-      phone: '+54 11 1234-5678'
-    }
-  }
+      photo:
+        'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200',
+      phone: '+54 11 1234-5678',
+    },
+  },
 ];
 
 export default function Home() {
   const router = useRouter();
 
-  const handleSearch = (filters: any) => {
+  const handleSearch = (filters: Record<string, unknown>) => {
     console.log('Buscando con filtros:', filters);
     // Redirección lógica aquí
   };
@@ -104,30 +110,32 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">
-                Propiedades Destacadas
-              </h2>
+              <h2 className="text-4xl font-bold text-gray-900 mb-4">Propiedades Destacadas</h2>
               <p className="text-gray-600 text-lg">
                 Las mejores oportunidades del mercado seleccionadas para vos.
               </p>
             </div>
             <div className="flex items-center gap-6 text-blue-900 font-semibold">
-              <Link href="/propiedades?operation=Rent" className="flex items-center hover:underline group">
-                Ver Alquileres <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              <Link
+                href="/propiedades?operation=Rent"
+                className="flex items-center hover:underline group"
+              >
+                Ver Alquileres{' '}
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link href="/propiedades?operation=Sale" className="flex items-center hover:underline group">
-                Ver Ventas <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              <Link
+                href="/propiedades?operation=Sale"
+                className="flex items-center hover:underline group"
+              >
+                Ver Ventas{' '}
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {FEATURED_PROPERTIES.map((property) => (
-              <PropertyCard 
-                key={property.id} 
-                property={property} 
-                onClick={handleCardClick}
-              />
+              <PropertyCard key={property.id} property={property} onClick={handleCardClick} />
             ))}
           </div>
         </div>
@@ -148,10 +156,18 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 text-center">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 opacity-50 grayscale hover:grayscale-0 transition-all">
             {/* Logos de partners o inmobiliarias */}
-            <div className="flex items-center justify-center font-bold text-2xl text-gray-400">PARTNER A</div>
-            <div className="flex items-center justify-center font-bold text-2xl text-gray-400">PARTNER B</div>
-            <div className="flex items-center justify-center font-bold text-2xl text-gray-400">PARTNER C</div>
-            <div className="flex items-center justify-center font-bold text-2xl text-gray-400">PARTNER D</div>
+            <div className="flex items-center justify-center font-bold text-2xl text-gray-400">
+              PARTNER A
+            </div>
+            <div className="flex items-center justify-center font-bold text-2xl text-gray-400">
+              PARTNER B
+            </div>
+            <div className="flex items-center justify-center font-bold text-2xl text-gray-400">
+              PARTNER C
+            </div>
+            <div className="flex items-center justify-center font-bold text-2xl text-gray-400">
+              PARTNER D
+            </div>
           </div>
         </div>
       </div>

@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Función para verificar si el usuario es Admin o Vendedor
+    function isStaff() {
+      return request.auth != null && 
+        get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.role in ['admin', 'vendedor'];
+    }
+
+    // Perfiles
+    match /profiles/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Propiedades
+    match /properties/{propertyId} {
+      allow read: if resource.data.status == 'disponible' || isStaff();
+      allow write: if isStaff();
+    }
+
+    // Contenido de Marketing
+    match /marketing/{contentId} {
+      allow read, write: if isStaff();
+    }
+  }
+}

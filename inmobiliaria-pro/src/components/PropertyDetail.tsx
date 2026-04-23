@@ -182,6 +182,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                         ? 'border-blue-900'
                         : 'border-transparent opacity-60 hover:opacity-100'
                     }`}
+                    title={`Ver imagen ${idx + 1}`}
                   >
                     <div className="relative w-full h-full">
                       <Image src={img} alt={`Miniatura ${idx + 1}`} fill className="object-cover" />
@@ -453,6 +454,7 @@ export const PropertyDetail: React.FC<PropertyDetailProps> = ({ property, onBack
                   <button
                     type="submit"
                     className="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-4 rounded-lg transition-all transform hover:scale-[1.02] active:scale-95 shadow-lg"
+                    title="Enviar formulario de consulta"
                   >
                     ENVIAR CONSULTA
                   </button>

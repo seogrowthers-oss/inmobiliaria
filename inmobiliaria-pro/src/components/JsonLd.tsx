@@ -13,7 +13,7 @@ export function generateRealEstateSchema(property: Property) {
     name: property.title,
     description: property.description,
     url: `https://tudominio.com/propiedades/${property.id}`,
-    image: property.images?.[0]?.url,
+    image: property.images?.[0],
     offers: {
       '@type': 'Offer',
       price: property.price,

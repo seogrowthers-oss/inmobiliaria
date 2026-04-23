@@ -12,7 +12,8 @@ export const seedDatabase = async () => {
     console.log('Starting database seed...');
 
     // Helper to seed a collection
-    const seedCollection = async (collectionName: string, data: Record<string, unknown>[]) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const seedCollection = async (collectionName: string, data: any[]) => {
       const colRef = collection(db, collectionName);
 
       // Optional: Clear existing data first?

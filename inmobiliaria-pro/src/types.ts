@@ -112,3 +112,12 @@ export interface LeafletFeatureGroup {
   addLayer: (layer: unknown) => void;
   addTo: (map: LeafletMap | unknown) => void;
 }
+
+declare global {
+  interface Window {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    L: any;
+  }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const L: any;
+}
